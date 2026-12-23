@@ -79,6 +79,14 @@ export async function placeCodOrderAction(
   const data = parsed.data;
   const canonicalPhone = normalizePakistaniPhone(data.phone);
 
+  if (!process.env.DATABASE_URL) {
+    return {
+      ok: false,
+      error:
+        "Neon PostgreSQL DATABASE_URL is not configured yet in .env.local. Use Order via WhatsApp or add DATABASE_URL to enable live COD orders.",
+    };
+  }
+
   try {
     const result = await db.transaction(async (tx) => {
       let subtotalPkr = 0;
@@ -226,6 +234,14 @@ export async function trackOrderAction(
 
   const normalizedCode = normalizeOrderCode(parsed.data.orderCode);
   const normalizedPhone = normalizePakistaniPhone(parsed.data.phone);
+
+  if (!process.env.DATABASE_URL) {
+    return {
+      ok: false,
+      error:
+        "Neon PostgreSQL DATABASE_URL is not configured yet in .env.local.",
+    };
+  }
 
   const order = await db.query.orders.findFirst({
     where: eq(orders.orderCode, normalizedCode),

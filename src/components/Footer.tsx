@@ -97,7 +97,7 @@ export function Footer() {
 
       <div className="border-t border-[#E5E5E5] py-5 px-4 sm:px-8">
         <div className="mx-auto max-w-[1440px] flex flex-col sm:flex-row items-center justify-between gap-2 text-[10px] uppercase tracking-[0.18em] text-[#6E6E6E]">
-          <span>© {new Date().getFullYear()} ZAR خ AA PAKISTAN. ALL RIGHTS RESERVED.</span>
+          <span>© 2026 ZAR خ AA PAKISTAN. ALL RIGHTS RESERVED.</span>
           <span>LAHORE · KARACHI · ISLAMABAD · PESHAWAR</span>
         </div>
       </div>

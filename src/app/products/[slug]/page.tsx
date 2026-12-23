@@ -17,6 +17,9 @@ export async function generateMetadata({
   params,
 }: ProductPageProps): Promise<Metadata> {
   const { slug } = await params;
+  if (!process.env.DATABASE_URL) {
+    return { title: "ZAR خ AA | Collection" };
+  }
   try {
     const product = await getProductBySlug(slug);
     if (!product) {
@@ -31,7 +34,12 @@ export async function generateMetadata({
   }
 }
 
-async function ProductPageContent({ slug }: { slug: string }) {
+async function ProductPageContent({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
   const [product, allProducts] = await Promise.all([
     getProductBySlug(slug),
     getAllProductsWithVariants(),
@@ -50,8 +58,7 @@ async function ProductPageContent({ slug }: { slug: string }) {
   );
 }
 
-export default async function ProductPage({ params }: ProductPageProps) {
-  const { slug } = await params;
+export default function ProductPage({ params }: ProductPageProps) {
   return (
     <Suspense
       fallback={
@@ -60,7 +67,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
         </div>
       }
     >
-      <ProductPageContent slug={slug} />
+      <ProductPageContent params={params} />
     </Suspense>
   );
 }
