@@ -57,7 +57,7 @@ Zarkha is an online storefront for curated shawls, suede loafers, and leather sh
    npm run dev
    ```
 
-   Open [http://localhost:3000](http://localhost:3000).
+   Open ###
 
 ## Available scripts
 
