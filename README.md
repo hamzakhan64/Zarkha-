@@ -42,23 +42,7 @@ Zarkha is an online storefront for curated shawls, suede loafers, and leather sh
    npm install
    ```
 
-3. Create a local environment file from the example:
 
-   ```bash
-   cp .env.example .env.local
-   ```
-
-   On Windows PowerShell, use `Copy-Item .env.example .env.local` instead.
-
-4. Set the environment values in `.env.local`:
-
-   ```dotenv
-   DATABASE_URL="postgresql://USER:PASSWORD@YOUR_NEON_HOST/neondb?sslmode=require"
-   ADMIN_PIN="choose-a-private-admin-pin"
-   ADMIN_COOKIE_SECRET="replace-with-a-long-random-secret"
-   ```
-
-   Keep `.env.local` private; do not commit real credentials. Use a strong, unique cookie secret in every deployed environment.
 
 5. Create/update the database schema and seed the catalog:
 
